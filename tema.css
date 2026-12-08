@@ -8,7 +8,7 @@
 :root {
   --serif: 'Cormorant', 'Iowan Old Style', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif; --mono: 'Manrope', system-ui, sans-serif;
   --bg: #E9DFC6; --surface: #E0D4B6; --elevated: #D5C8A6; --paper: #FBF6E6; --border: rgba(var(--lin),.12);
-  --text: #2A1D13; --muted: #6A5D45; --hint: #8E7F62; --accent: #7E2418; --accent-dark: #5E1810; --teja: #B3301F; --ink: #3B2A1B;
+  --text: #2A1D13; --muted: #6A5D45; --hint: #8E7F62; --accent: #7E2418; --accent-dark: #5E1810; --teja: #C9512E; --ink: #3B2A1B;
   --latón: #A98338; --latón-claro: #E3BF72;
   --top-bg: rgba(233,223,198,.88); --papel-fijo: #FBF6E6; --tinta-fijo: #3B2A1B; --regla: rgba(90,60,25,.13); --barra: rgba(59,42,27,.22);
   --shadow: 0 1px 1px rgba(42,29,19,.05), 0 14px 28px -14px rgba(42,29,19,.4);
@@ -43,12 +43,12 @@ body.sin-maquina { --maquina: 'Cormorant', Georgia, serif; --maquina-pt: 20px; }
 
 /* ---------- botones premium: píldora con filo de latón y medallón ---------- */
 .btn { position: relative; font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 18px 66px 18px 34px; border-radius: 999px; color: #F6EBCB;
-  background: linear-gradient(180deg, #43301F 0%, #2A1D13 55%, #1F150D 100%);
-  box-shadow: 0 0 0 1px var(--latón), inset 0 1px 0 rgba(255,236,190,.28), 0 14px 24px -10px rgba(42,29,19,.65);
+  background: linear-gradient(180deg, #DB6A40 0%, #C9512E 55%, #A63E20 100%);
+  box-shadow: 0 0 0 1px var(--latón), inset 0 1px 0 rgba(255,236,190,.35), 0 14px 24px -10px rgba(166,62,32,.7);
   outline: 1px solid rgba(169,131,56,.5); outline-offset: 4px; transition: transform .5s var(--ease), box-shadow .4s, filter .3s; }
 .btn::after { content: '→'; position: absolute; right: 7px; top: 7px; bottom: 7px; width: 42px; border-radius: 50%; display: grid; place-items: center; color: #2A1D13; font: 700 16px/1 var(--sans); letter-spacing: 0;
   background: radial-gradient(circle at 35% 30%, #E3BF72, #A98338); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
-.btn:hover { background: linear-gradient(180deg, #4B3722 0%, #2F2116 55%, #22170F 100%); transform: translateY(-2px); }
+.btn:hover { background: linear-gradient(180deg, #E37449 0%, #D05932 55%, #AE4424 100%); transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(.99); }
 .btn.sec { background: transparent; color: var(--text); box-shadow: none; outline: none; border: 1px solid rgba(var(--lin),.32); padding: 16px 30px; }
 .btn.sec::after { display: none; }

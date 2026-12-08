@@ -73,7 +73,7 @@ function enlazaSelector(raiz, dame, pon) {
 function pintaTop() {
   if (!user) { $top.innerHTML = ''; return; }
   const ini = user.is_anonymous ? '' : esc(((nombrePerfil || '').trim() || (user.email || '?').trim()).charAt(0).toUpperCase());
-  $top.innerHTML = `<a href="#/" class="logo-enlace"><img class="logo-os" src="posdata-logotipo-oscuro.svg?v=2" alt="Posdata"><img class="logo-cl" src="posdata-logotipo-claro.svg?v=2" alt="" aria-hidden="true"></a><nav><a class="avatar-btn" href="#/perfil" aria-label="Mi perfil" title="Mi perfil">${ini || ICONO.persona}</a></nav>`;
+  $top.innerHTML = `<a href="#/" class="logo-enlace"><img class="logo-os" src="posdata-logotipo-oscuro.svg?v=3" alt="Posdata"><img class="logo-cl" src="posdata-logotipo-claro.svg?v=3" alt="" aria-hidden="true"></a><nav><a class="avatar-btn" href="#/perfil" aria-label="Mi perfil" title="Mi perfil">${ini || ICONO.persona}</a></nav>`;
 }
 
 // ---------- rutas ----------
@@ -108,7 +108,7 @@ const marca = (titulo, sub) => `<section class="marca">
     <div class="fl fl-sobre2" data-d="14"><div class="sobre sobre-s"><i></i></div></div>
     <div class="fl fl-nota" data-d="20"><p class="mano">P. D.: te quiero.</p></div>
   </div>
-  <img class="logo logo-os" src="posdata-logotipo-oscuro.svg?v=2" alt="Posdata" width="210" height="74"><img class="logo logo-cl" src="posdata-logotipo-claro.svg?v=2" alt="" aria-hidden="true" width="210" height="74">
+  <img class="logo logo-os" src="posdata-logotipo-oscuro.svg?v=3" alt="Posdata" width="210" height="74"><img class="logo logo-cl" src="posdata-logotipo-claro.svg?v=3" alt="" aria-hidden="true" width="210" height="74">
   <div class="lema"><h1>${titulo}</h1><p class="mano">${sub}</p></div>
   <p class="etq pie">Un buzón para cada persona · privado</p></section>`;
 const entrada = (titulo, sub, lado) => {
@@ -800,7 +800,7 @@ async function vistaMemoria(id) {
       <div class="mem-barra no-print"><a class="volver" href="#/b/${id}" aria-label="Volver">←</a>
         <div class="mem-barra-txt"><b>Tu memoria está lista</b><span class="muted">${cartas.length} carta${cartas.length === 1 ? '' : 's'}${cerradas ? ` · ${cerradas} aún cerrada${cerradas === 1 ? '' : 's'}, no se incluye${cerradas === 1 ? '' : 'n'}` : ''}. Descárgala como PDF o imprímela.</span></div>
         <button class="btn" id="m-pdf" disabled>Preparando el PDF…</button><button class="enlace" id="m-imp" type="button">Imprimir</button></div>
-      <section class="mem-portada"><img class="mem-logo logo-os" src="posdata-logotipo-oscuro.svg?v=2" alt="Posdata"><img class="mem-logo logo-cl" src="posdata-logotipo-claro.svg?v=2" alt="" aria-hidden="true"><div><p class="etq">Una memoria de Posdata</p><h1>El buzón de <em>${nombre}</em></h1>
+      <section class="mem-portada"><img class="mem-logo logo-os" src="posdata-logotipo-oscuro.svg?v=3" alt="Posdata"><img class="mem-logo logo-cl" src="posdata-logotipo-claro.svg?v=3" alt="" aria-hidden="true"><div><p class="etq">Una memoria de Posdata</p><h1>El buzón de <em>${nombre}</em></h1>
         <p class="mano">${esReceptor ? 'Todo lo que se escribió para ti.' : esDueña ? `Todo lo que has escrito para ${nombre}.` : 'Las cartas de este buzón.'}</p></div>
         <p class="etq">${cartas.length} carta${cartas.length === 1 ? '' : 's'}${rango ? ' · ' + esc(rango) : ''}<br>Preparada el ${esc(hoyTxt)}</p></section>
       ${cartas.length ? cartas.map(art).join('') : '<article class="mem-carta"><h2>Todavía no hay cartas que mostrar</h2></article>'}

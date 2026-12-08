@@ -1,0 +1,97 @@
+/* Posdata · tema "papel y latón" (día) y "noche de lámpara" (oscuro).
+   Se carga después de app.css. Para volver al estilo anterior: quitar el <link> de tema.css
+   (o usar la etiqueta git "estilo-original"). */
+@font-face { font-family: 'Cormorant'; src: url('fonts/Cormorant.woff') format('woff'); font-style: normal; font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('fonts/Cormorant-Italic.woff') format('woff'); font-style: italic; font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Manrope'; src: url('fonts/Manrope.woff') format('woff'); font-weight: 200 800; font-display: swap; }
+
+:root {
+  --serif: 'Cormorant', 'Iowan Old Style', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif; --mono: 'Manrope', system-ui, sans-serif;
+  --bg: #E9DFC6; --surface: #E0D4B6; --elevated: #D5C8A6; --paper: #FBF6E6; --border: rgba(var(--lin),.12);
+  --text: #2A1D13; --muted: #6A5D45; --hint: #8E7F62; --accent: #7E2418; --accent-dark: #5E1810; --teja: #B3301F; --ink: #3B2A1B;
+  --latón: #A98338; --latón-claro: #E3BF72;
+  --top-bg: rgba(233,223,198,.88); --papel-fijo: #FBF6E6; --tinta-fijo: #3B2A1B; --regla: rgba(90,60,25,.13); --barra: rgba(59,42,27,.22);
+  --shadow: 0 1px 1px rgba(42,29,19,.05), 0 14px 28px -14px rgba(42,29,19,.4);
+  --shadow-lg: 0 2px 2px rgba(42,29,19,.05), 0 40px 70px -30px rgba(42,29,19,.55);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E0B08; --surface: #171310; --elevated: #221C15; --paper: #1B1610; --border: rgba(255,226,170,.13);
+    --text: #F2E7CC; --muted: #B5A68A; --hint: #85785F; --accent: #FFC978; --accent-dark: #FFD9A0; --teja: #E3553B; --ink: #E8D9B5;
+    --latón: #C9A25B; --latón-claro: #F0CE86;
+    --lin: 255,226,170; --regla: rgba(255,226,170,.075); --barra: rgba(255,226,170,.24); --top-bg: rgba(14,11,8,.86);
+    --shadow: 0 1px 1px rgba(0,0,0,.5), 0 14px 30px -12px rgba(0,0,0,.85); --shadow-lg: 0 2px 2px rgba(0,0,0,.5), 0 40px 70px -30px rgba(0,0,0,.95);
+  }
+  .marca { background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(255,176,90,.16), transparent 70%), var(--surface); }
+}
+
+body { font-weight: 400; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -.012em; line-height: 1.02; }
+h1 { font-size: clamp(44px, 6.6vw, 74px); } h2 { font-size: clamp(32px, 4.6vw, 46px); } h3 { font-size: 25px; }
+em { font-weight: 500; }
+.lema h1 { font-size: clamp(44px, 5.6vw, 88px); }
+.lema p { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 2.2vw, 32px); }
+.etq, label > span, .lbl { font-family: var(--sans); font-weight: 600; font-size: 10px; letter-spacing: .24em; color: var(--latón); }
+.ticket { font-family: var(--sans); font-weight: 600; font-variant-numeric: tabular-nums; }
+body.sin-maquina { --maquina: 'Cormorant', Georgia, serif; --maquina-pt: 20px; }
+.carta-cab h3, .buzon-fila h3 { font-size: 25px; }
+.placa-nom, .pildora, .hoja input.titulo { font-family: var(--serif); font-weight: 600; }
+.pildora { font-size: 17px; }
+.hoja .para { font-size: 34px; }
+.hoja::before { background: rgba(126,36,24,.3); }
+@media (prefers-color-scheme: dark) { .hoja::before { background: rgba(227,85,59,.3); } }
+
+/* ---------- botones premium: píldora con filo de latón y medallón ---------- */
+.btn { position: relative; font: 600 12px var(--sans); letter-spacing: .2em; text-transform: uppercase; padding: 18px 66px 18px 34px; border-radius: 999px; color: #F6EBCB;
+  background: linear-gradient(180deg, #43301F 0%, #2A1D13 55%, #1F150D 100%);
+  box-shadow: 0 0 0 1px var(--latón), inset 0 1px 0 rgba(255,236,190,.28), 0 14px 24px -10px rgba(42,29,19,.65);
+  outline: 1px solid rgba(169,131,56,.5); outline-offset: 4px; transition: transform .5s var(--ease), box-shadow .4s, filter .3s; }
+.btn::after { content: '→'; position: absolute; right: 7px; top: 7px; bottom: 7px; width: 42px; border-radius: 50%; display: grid; place-items: center; color: #2A1D13; font: 700 16px/1 var(--sans); letter-spacing: 0;
+  background: radial-gradient(circle at 35% 30%, #E3BF72, #A98338); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+.btn:hover { background: linear-gradient(180deg, #4B3722 0%, #2F2116 55%, #22170F 100%); transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.99); }
+.btn.sec { background: transparent; color: var(--text); box-shadow: none; outline: none; border: 1px solid rgba(var(--lin),.32); padding: 16px 30px; }
+.btn.sec::after { display: none; }
+.btn.sec:hover { background: rgba(var(--lin),.06); border-color: var(--latón); }
+.btn.peq { padding: 10px 20px; font-size: 10.5px; letter-spacing: .16em; outline: none; box-shadow: 0 0 0 1px var(--latón), 0 8px 14px -8px rgba(42,29,19,.6); }
+.btn.peq::after { display: none; }
+.btn.peq.sec { box-shadow: none; }
+@media (prefers-color-scheme: dark) {
+  .btn { color: #2B1A07; background: linear-gradient(180deg, #FFDA9A, #EDA54F); box-shadow: 0 0 0 1px #FFE3B0 inset, 0 0 0 1px rgba(255,200,120,.4), 0 14px 34px -10px rgba(255,170,70,.55); outline-color: rgba(255,200,120,.38); }
+  .btn::after { color: #FFC978; background: radial-gradient(circle at 35% 30%, #4A3520, #1F150D); box-shadow: inset 0 1px 0 rgba(255,220,160,.25); }
+  .btn:hover { background: linear-gradient(180deg, #FFE2AE, #F2B15E); }
+  .btn.sec { color: var(--text); background: transparent; box-shadow: none; }
+  .btn.peq { box-shadow: 0 0 0 1px rgba(255,220,160,.5), 0 8px 18px -8px rgba(255,170,70,.45); }
+}
+.btn[disabled] { opacity: .5; }
+
+/* chips, pestañas */
+.chip { font: 600 12px var(--sans); letter-spacing: .03em; text-transform: none; padding: 9px 17px; border: 1px solid rgba(var(--lin),.24); color: var(--muted); }
+.chip:hover { border-color: var(--latón); }
+.chip.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+@media (prefers-color-scheme: dark) { .chip.on { background: var(--accent); color: #2B1A07; border-color: var(--accent); } }
+.pestanas .chip { font-size: 11.5px; letter-spacing: .02em; }
+@media (max-width: 560px) { .pestanas .chip { font-size: 11px; letter-spacing: 0; } }
+
+/* campos */
+input, select, textarea { border: 1px solid rgba(var(--lin),.2); border-radius: 12px; background: var(--paper); font-family: var(--sans); }
+input:focus, select:focus, textarea:focus { border-color: var(--latón); box-shadow: 0 0 0 3px rgba(169,131,56,.2); }
+input::placeholder { font-family: var(--serif); font-size: 1.1em; }
+.hoja input, .hoja textarea { border-color: transparent; }
+.hoja input.titulo { border-bottom: 1px dashed rgba(var(--lin),.25); font-size: 26px; }
+.check, .interruptor { background: transparent; border: 1px solid rgba(var(--lin),.16); }
+.interruptor input:checked { background: var(--text); } 
+@media (prefers-color-scheme: dark) { .interruptor input:checked { background: var(--accent); } }
+
+/* tarjetas, cartas, sellos */
+.papel, .hoja { border: 1px solid rgba(var(--lin),.09); }
+.papel { border-radius: 6px; }
+.carta { border-radius: 4px; }
+.carta-cab h3 { font-size: 25px; }
+.sello { font: 600 9px var(--sans); letter-spacing: .18em; border-width: 1px; }
+.sello.ok { background: var(--text); color: var(--bg); border-color: var(--text); }
+@media (prefers-color-scheme: dark) { .sello.ok { background: var(--accent); color: #2B1A07; border-color: var(--accent); } }
+.volver, .pildora { border: 1px solid rgba(var(--lin),.14); }
+.aviso { font-weight: 600; letter-spacing: .02em; }
+.enlace { border-bottom-color: var(--latón); }
+.top { border-bottom: 1px solid rgba(var(--lin),.1); }
